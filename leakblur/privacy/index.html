@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — LeakBlur | WickWink</title>
+  <meta name="description" content="Privacy Policy for LeakBlur. 100% on-device image processing, zero data collection, zero cloud uploads.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='3' y='3' width='114' height='114' rx='25' fill='%23F4EDE0' stroke='%23C8B89E' stroke-width='5'/%3E%3Cpath d='M60.5 11.5 C65.5 24 78.5 35 74.5 50.5 C71.2 61.2 45.8 61.5 42.5 50.5 C39 36.2 52.8 24.8 60.5 11.5 Z' fill='%23DF7E1D' stroke='%23232B28' stroke-width='2.6'/%3E%3Cellipse cx='58.5' cy='48.8' rx='7' ry='10' fill='%23FFF9EC'/%3E%3Cpath d='M58 68.5 Q57.5 55 60.5 43.8' stroke='%233B312A' stroke-width='4.2' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='60.8' cy='43.2' r='3.3' fill='%23C83E2B'/%3E%3Cpath d='M29 68.5 L91 68.5 C87.8 75.8 75.8 77.8 60 77.8 C44.2 77.8 32.2 75.8 29 68.5 Z' fill='%232A524A' stroke='%231E2825' stroke-width='2.5'/%3E%3Crect x='55.2' y='77.2' width='9.6' height='13.2' fill='%232A524A'/%3E%3Cellipse cx='60' cy='83.8' rx='7.8' ry='3.3' fill='%2336665C' stroke='%231E2825' stroke-width='2.2'/%3E%3Cpath d='M39.5 98.2 C43.2 91.5 51 90 60 90 C69 90 76.8 91.5 80.5 98.2 Z' fill='%232A524A' stroke='%231E2825' stroke-width='2.5'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #F6F7F9; --card: #FFFFFF; --ink: #111827; --sub: #5B6474;
+      --accent: #0F766E; --line: #E2E6EE;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0D0F12; --card: #151921; --ink: #F3F4F6; --sub: #9CA3AF;
+        --accent: #2DD4BF; --line: #252B36;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang SC", sans-serif;
+      line-height: 1.8; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 36px 22px 64px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 20px; border-bottom: 1px solid var(--line);
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .lang-switch { display: flex; gap: 6px; }
+    .lang-btn {
+      border: 1px solid var(--line); background: transparent; color: var(--sub);
+      border-radius: 999px; padding: 5px 11px; font-size: 12px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+    h1 { font-size: 24px; margin: 28px 0 8px; }
+    .updated { font-size: 13px; color: var(--sub); margin-bottom: 20px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px 24px; margin-bottom: 16px;
+    }
+    h2 { font-size: 15.5px; color: var(--accent); margin: 0 0 8px; }
+    p { margin: 0; font-size: 14.5px; }
+    [data-lang] { display: none; }
+    [data-lang].show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a href="/leakblur/" id="back-link">‹ 返回支持页面</a>
+      <div class="lang-switch">
+        <button class="lang-btn" data-set-lang="ja">日本語</button>
+        <button class="lang-btn" data-set-lang="en">English</button>
+        <button class="lang-btn" data-set-lang="zh">中文</button>
+      </div>
+    </header>
+
+    <!-- JA -->
+    <main data-lang="ja">
+      <h1>プライバシーポリシー（データ収集ゼロ宣言）</h1>
+      <div class="updated">対象アプリ：スクショ隠し · 最終更新日：2026年12月20日</div>
+      <div class="card">
+        <h2>1. 個人データおよび画像の非収集（外部送信ゼロ）</h2>
+        <p>『スクショ隠し』（以下「本アプリ」）は、100% お客様の iPhone 端末内（オンデバイス）で動作します。お客様が選択した画像、認識されたテキスト、QR・バーコード情報、顔領域、個人情報、端末識別子（IDFA 等）、利用統計データを外部サーバーへ送信・収集・保存することは一切ありません。第三者の広告 SDK やアクセス解析 SDK も一切組み込んでおりません。</p>
+      </div>
+      <div class="card">
+        <h2>2. 端末内での画像処理と EXIF 削除</h2>
+        <p>すべての画像解析は Apple 標準のオンデバイス Vision フレームワークを用いて端末メモリ上でのみ実行されます。書き出される加工済み画像からは、GPS 位置情報などの EXIF メタデータが自動的に除去されます。</p>
+      </div>
+      <div class="card">
+        <h2>3. 端末内ストレージ（マイ辞書・設定の共有）</h2>
+        <p>お客様が登録した「常時隠すキーワード（マイ保護ワード）」、透かし設定、および購入済みステータスは、本アプリ本体と iOS 共有拡張機能（Share Extension）を連携させる目的でのみ、お客様の端末内の App Group コンテナおよびローカル Keychain に保存されます。外部へ送信されることはありません。</p>
+      </div>
+      <div class="card">
+        <h2>4. カメラ・写真権限の利用目的</h2>
+        <p>写真アクセスおよびカメラ権限は、お客様ご自身が加工対象の画像を選択・撮影し、加工後の画像を写真ライブラリに保存する操作を行った場合にのみ使用されます。バックグラウンドでの写真読み取りは一切行いません。</p>
+      </div>
+      <div class="card">
+        <h2>5. アプリ内課金（StoreKit 2）</h2>
+        <p>買い切り版（Pro）の決済および購入復元はすべて Apple 公式の StoreKit 2 によって処理され、開発者がクレジットカード番号や請求先情報を取得することはありません。</p>
+      </div>
+      <div class="card">
+        <h2>6. お問い合わせ窓口</h2>
+        <p>本ポリシーに関するご質問は、WickWink サポート（<a href="mailto:support@wickwink.com">support@wickwink.com</a>）までご連絡ください。</p>
+      </div>
+    </main>
+
+    <!-- EN -->
+    <main data-lang="en">
+      <h1>Privacy Policy (Zero Data Collection)</h1>
+      <div class="updated">Application: LeakBlur · Last Updated: December 20, 2026</div>
+      <div class="card">
+        <h2>1. Zero Data Collection &amp; Zero Cloud Uploads</h2>
+        <p>LeakBlur is engineered to operate 100% offline on your iOS device. We do not collect, transmit, store, or share any of your photos, screenshots, recognized OCR text, barcode contents, facial coordinates, personal identifiers, location data, or usage analytics. LeakBlur contains zero third-party analytics SDKs, zero advertising SDKs, and zero tracking code.</p>
+      </div>
+      <div class="card">
+        <h2>2. 100% On-Device Processing &amp; Metadata Stripping</h2>
+        <p>All text recognition, barcode scanning, document perspective normalization, and face detection run strictly in local device memory via Apple's built-in on-device Vision framework. When you export or copy a redacted image, embedded EXIF and GPS location metadata are automatically stripped.</p>
+      </div>
+      <div class="card">
+        <h2>3. Local Device Storage Only</h2>
+        <p>Your custom protected keywords (Personal Vault), watermark preferences, and Pro unlock state are stored strictly on your device inside the local iOS App Group container and local Keychain solely so the main app and the iOS Share Extension stay in sync. None of this data ever leaves your device.</p>
+      </div>
+      <div class="card">
+        <h2>4. Photo Library &amp; Camera Permissions</h2>
+        <p>Photo picker, photo library save, and optional camera permissions are used exclusively when you explicitly import an image to redact or save a redacted copy back to your library. LeakBlur never scans your photo library in the background.</p>
+      </div>
+      <div class="card">
+        <h2>5. In-App Purchases (Apple StoreKit 2)</h2>
+        <p>One-time Lifetime Pro purchases and restorations are processed directly by Apple via StoreKit 2. We never receive or have access to your payment card or billing details.</p>
+      </div>
+      <div class="card">
+        <h2>6. Contact Us</h2>
+        <p>If you have any questions about this Privacy Policy, please contact WickWink at <a href="mailto:support@wickwink.com">support@wickwink.com</a>.</p>
+      </div>
+    </main>
+
+    <!-- ZH -->
+    <main data-lang="zh">
+      <h1>隐私政策（零数据收集声明）</h1>
+      <div class="updated">适用应用：晒前打码 · 最后更新：2026 年 12 月 20 日</div>
+      <div class="card">
+        <h2>1. 零收集、零联网上传</h2>
+        <p>《晒前打码》100% 在您的 iPhone 本地端侧离线运行。我们不收集、不上传、不存储您的任何截图、照片、识别文字、二维码内容、人脸坐标、设备标识符或使用统计数据；应用内未接入任何第三方广告或数据分析 SDK。</p>
+      </div>
+      <div class="card">
+        <h2>2. 本地端侧处理与 EXIF 定位剥离</h2>
+        <p>所有视觉识别均通过 iOS 系统原生端侧 Apple Vision 框架在本地内存即时完成，并在导出打码图片时自动剥离照片中的 GPS 经纬度与 EXIF 拍摄元数据。</p>
+      </div>
+      <div class="card">
+        <h2>3. 本地存储与权限用途</h2>
+        <p>您自定义的常驻保护词、水印偏好及买断状态仅保存在您手机本地的 App Group 容器与本地钥匙串中，用于主应用与系统分享扩展（Share Extension）之间同步。相册与相机权限仅在您主动选图、拍票据或保存结果图时触发，绝不在后台读取相册。</p>
+      </div>
+      <div class="card">
+        <h2>4. 联系方式</h2>
+        <p>如对隐私保护有任何疑问，请致信：<a href="mailto:support@wickwink.com">support@wickwink.com</a>。</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const labels = {
+      ja: { back: '‹ サポートへ戻る', title: 'プライバシーポリシー — スクショ隠し | WickWink' },
+      en: { back: '‹ Back to Support', title: 'Privacy Policy — LeakBlur | WickWink' },
+      zh: { back: '‹ 返回支持页面', title: '隐私政策 — 晒前打码 | WickWink' }
+    };
+    function applyLang(lang) {
+      if (!labels[lang]) lang = 'en';
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+      document.title = labels[lang].title;
+      document.querySelectorAll('[data-lang]').forEach(el => el.classList.toggle('show', el.dataset.lang === lang));
+      document.querySelectorAll('[data-set-lang]').forEach(btn => btn.classList.toggle('active', btn.dataset.setLang === lang));
+      document.getElementById('back-link').textContent = labels[lang].back;
+      document.getElementById('back-link').href = '/leakblur/?lang=' + encodeURIComponent(lang);
+    }
+    const qp = new URLSearchParams(location.search).get('lang');
+    const nav = (navigator.language || 'en').toLowerCase();
+    const fallback = nav.startsWith('ja') ? 'ja' : nav.startsWith('zh') ? 'zh' : 'en';
+    applyLang(labels[qp] ? qp : fallback);
+    document.querySelectorAll('[data-set-lang]').forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.setLang)));
+  </script>
+</body>
+</html>

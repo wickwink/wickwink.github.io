@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LeakBlur — Support &amp; FAQ | WickWink</title>
+  <meta name="description" content="Official Support & FAQ for LeakBlur. 100% offline on-device screenshot & photo privacy redaction for iPhone.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Crect x='3' y='3' width='114' height='114' rx='25' fill='%23F4EDE0' stroke='%23C8B89E' stroke-width='5'/%3E%3Cpath d='M60.5 11.5 C65.5 24 78.5 35 74.5 50.5 C71.2 61.2 45.8 61.5 42.5 50.5 C39 36.2 52.8 24.8 60.5 11.5 Z' fill='%23DF7E1D' stroke='%23232B28' stroke-width='2.6'/%3E%3Cellipse cx='58.5' cy='48.8' rx='7' ry='10' fill='%23FFF9EC'/%3E%3Cpath d='M58 68.5 Q57.5 55 60.5 43.8' stroke='%233B312A' stroke-width='4.2' stroke-linecap='round' fill='none'/%3E%3Ccircle cx='60.8' cy='43.2' r='3.3' fill='%23C83E2B'/%3E%3Cpath d='M29 68.5 L91 68.5 C87.8 75.8 75.8 77.8 60 77.8 C44.2 77.8 32.2 75.8 29 68.5 Z' fill='%232A524A' stroke='%231E2825' stroke-width='2.5'/%3E%3Crect x='55.2' y='77.2' width='9.6' height='13.2' fill='%232A524A'/%3E%3Cellipse cx='60' cy='83.8' rx='7.8' ry='3.3' fill='%2336665C' stroke='%231E2825' stroke-width='2.2'/%3E%3Cpath d='M39.5 98.2 C43.2 91.5 51 90 60 90 C69 90 76.8 91.5 80.5 98.2 Z' fill='%232A524A' stroke='%231E2825' stroke-width='2.5'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #F6F7F9; --card: #FFFFFF; --ink: #111827; --sub: #5B6474;
+      --accent: #0F766E; --accent-soft: rgba(15, 118, 110, 0.1); --line: #E2E6EE;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0D0F12; --card: #151921; --ink: #F3F4F6; --sub: #9CA3AF;
+        --accent: #2DD4BF; --accent-soft: rgba(45, 212, 191, 0.13); --line: #252B36;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang SC", sans-serif;
+      line-height: 1.75; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 36px 22px 64px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 22px; border-bottom: 1px solid var(--line);
+    }
+    .nav-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .home-link { font-size: 13px; color: var(--sub); text-decoration: none; }
+    .home-link:hover { color: var(--ink); }
+    .title { font-size: 18px; font-weight: 700; }
+    .lang-switch { display: flex; gap: 6px; }
+    .lang-btn {
+      border: 1px solid var(--line); background: transparent; color: var(--sub);
+      border-radius: 999px; padding: 5px 11px; font-size: 12px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+    .hero { padding: 30px 0 20px; }
+    .badge {
+      display: inline-block; font-size: 12px; font-weight: 600; color: var(--accent);
+      background: var(--accent-soft); padding: 4px 12px; border-radius: 999px; margin-bottom: 10px;
+    }
+    h1 { margin: 0 0 10px; font-size: 26px; line-height: 1.35; }
+    .lead { margin: 0; color: var(--sub); font-size: 15px; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px 24px; margin-top: 18px;
+    }
+    .card h2 { margin: 0 0 14px; font-size: 16px; color: var(--accent); }
+    .faq-item { margin-bottom: 15px; }
+    .faq-item:last-child { margin-bottom: 0; }
+    .faq-q { font-weight: 650; font-size: 14.5px; margin-bottom: 4px; }
+    .faq-a { color: var(--sub); font-size: 14px; margin: 0; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .btn {
+      display: inline-block; margin-top: 12px; background: var(--accent); color: #0B0F14;
+      padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 700;
+    }
+    @media (prefers-color-scheme: light) { .btn { color: #FFFFFF; } }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    footer {
+      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 13px; color: var(--sub);
+    }
+    [data-lang] { display: none; }
+    [data-lang].show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="nav-left">
+        <a class="home-link" id="home-link" href="/">‹ WickWink</a>
+        <span style="color:var(--line)">/</span>
+        <div class="title" id="brand-name">LeakBlur</div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" data-set-lang="ja">日本語</button>
+        <button class="lang-btn" data-set-lang="en">English</button>
+        <button class="lang-btn" data-set-lang="zh">中文</button>
+      </div>
+    </header>
+
+    <!-- JA -->
+    <main data-lang="ja">
+      <section class="hero">
+        <span class="badge">100% オフライン動作 · 機内モード対応</span>
+        <h1>SNS 投稿前の「うっかり身バレ」をゼロに。</h1>
+        <p class="lead">『スクショ隠し』公式サポートページです。共有メニューからの使い方、復元不可能なマスキング処理、買い切り版（Pro）の復元についてご案内します。</p>
+      </section>
+
+      <section class="card">
+        <h2>よくあるご質問</h2>
+        <div class="faq-item">
+          <div class="faq-q">Q. 画像が外部サーバーにアップロードされることはありますか？</div>
+          <p class="faq-a">一切ありません。文字認識（OCR）・QR／バーコード検出・顔検出・画像書き出しのすべてが iPhone 端末内のチップ（Apple Vision）のみで完結します。通信権限を使用しないため、機内モードでも 100% 同じ精度で動作します。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. スクショ撮影後や「写真」アプリの共有メニューから直接起動するには？</div>
+          <p class="faq-a">写真やスクリーンショットの「共有（↑）」ボタンを押し、アプリアイコン一覧から『スクショ隠し』を選択してください。見当たらない場合は右端の「その他 → 編集」から『スクショ隠し』をよく使う項目に追加できます。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 標準のマーカー塗りつぶしと何が違いますか？</div>
+          <p class="faq-a">半透明の蛍光ペン・マーカー塗りは明度やコントラスト調整で元の文字が透けて復元される危険があります。『スクショ隠し』は元ピクセルを物理的に上書き破棄し、同時に写真内の GPS 位置情報（EXIF メタデータ）も自動で削除して書き出します。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 機種変更後に買い切り版（Pro）を復元するには？</div>
+          <p class="faq-a">購入時と同じ Apple ID でサインインした状態で、アプリ内のアップグレード画面にある「購入を復元」をタップすると、追加料金なしで即座に復元されます。</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>お問い合わせ</h2>
+        <p class="faq-a">認識漏れのご報告・ご要望・不具合のお問い合わせは、下記サポート窓口までお気軽にご連絡ください。</p>
+        <a class="btn" href="mailto:support@wickwink.com?subject=%E3%82%B9%E3%82%AF%E3%82%B7%E3%83%A7%E9%9A%A0%E3%81%97%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">support@wickwink.com へメールを送る</a>
+      </section>
+    </main>
+
+    <!-- EN -->
+    <main data-lang="en">
+      <section class="hero">
+        <span class="badge">100% On-Device · Works in Airplane Mode</span>
+        <h1>Catch hidden privacy leaks before you post.</h1>
+        <p class="lead">Official support &amp; FAQ for LeakBlur. Learn about Share Sheet integration, irreversible pixel redaction, and restoring your Lifetime Pro purchase.</p>
+      </section>
+
+      <section class="card">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <div class="faq-q">Q. Are my screenshots or photos ever uploaded to a server?</div>
+          <p class="faq-a">Never. All OCR text detection, QR/Aztec/1D barcode scanning, face detection, and image rendering execute 100% locally on your iPhone using Apple Vision. LeakBlur requires zero network access and works completely offline in Airplane Mode.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. How do I redact directly from the iOS Share Sheet?</div>
+          <p class="faq-a">Take a screenshot or select a photo in Apple Photos, tap the Share button, and tap <strong>LeakBlur</strong>. If you don't see it in the top row, scroll right to <em>More → Edit</em> and pin LeakBlur to your Favorites.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. Can redacted areas be reversed by adjusting brightness or contrast?</div>
+          <p class="faq-a">No. Unlike translucent highlighter pens, every LeakBlur style (Magic Erase, Aesthetic Tape, Solid Block, and Randomized Pixel/Bokeh) permanently destroys the underlying source pixels before encoding a clean image stripped of EXIF &amp; GPS location metadata.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. How do I restore my one-time Lifetime Pro unlock on a new iPhone?</div>
+          <p class="faq-a">Open LeakBlur while signed in with the same Apple Account, open the Pro screen, and tap <strong>Restore Purchases</strong>. Your lifetime entitlement syncs automatically to both the main app and the Share Extension.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Contact Support</h2>
+        <p class="faq-a">Found a ticket layout we should detect better, or need help with your purchase? Email us anytime:</p>
+        <a class="btn" href="mailto:support@wickwink.com?subject=LeakBlur%20iOS%20Support">Email support@wickwink.com</a>
+      </section>
+    </main>
+
+    <!-- ZH -->
+    <main data-lang="zh">
+      <section class="hero">
+        <span class="badge">100% 手机端侧离线运行 · 支持飞行模式</span>
+        <h1>晒图前自动揪出易漏隐私点。</h1>
+        <p class="lead">《晒前打码》端侧截图隐私保护工具 · 官方使用说明与技术支持页。</p>
+      </section>
+
+      <section class="card">
+        <h2>常见问题</h2>
+        <div class="faq-item">
+          <div class="faq-q">Q. 我的截图或照片会被上传到云端服务器吗？</div>
+          <p class="faq-a">绝不会。所有文字识别、条码/二维码检测、人脸识别与图像导出 100% 在您的 iPhone 本地芯片完成，零网络请求，开启飞行模式亦可完整运行。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 如何从系统相册或截屏分享菜单直接调用？</div>
+          <p class="faq-a">在截屏预览或系统相册点击「分享」按钮，在应用一栏点选「晒前打码」即可秒开处理；如未在首屏看到，滑到最右点「更多 → 编辑」将其加入个人收藏即可。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 换手机后如何恢复终身买断（Pro）权益？</div>
+          <p class="faq-a">使用购买时的同一 Apple 账户登录系统商店，在应用内升级页点击「恢复购买」即可免费恢复。</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>技术支持与反馈</h2>
+        <p class="faq-a">如有任何漏识别票据反馈或使用问题，欢迎发送邮件联系：</p>
+        <a class="btn" href="mailto:support@wickwink.com?subject=%E6%99%92%E5%89%8D%E6%89%93%E7%A0%81%20%E6%8A%80%E6%9C%AF%E6%94%AF%E6%8C%81">致信 support@wickwink.com</a>
+      </section>
+    </main>
+
+    <footer>
+      <div id="footer-copy">© 2026 WickWink · 晒前打码</div>
+      <div style="display:flex;gap:16px;">
+        <a href="./privacy/" id="privacy-link">隐私政策</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener" id="terms-link">使用条款 (Apple EULA)</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const meta = {
+      ja: {
+        title: 'スクショ隠し — サポート・よくあるご質問 | WickWink',
+        name: 'スクショ隠し',
+        copy: '© 2026 WickWink · スクショ隠し',
+        privacy: 'プライバシーポリシー',
+        terms: '利用規約'
+      },
+      en: {
+        title: 'LeakBlur — Support & FAQ | WickWink',
+        name: 'LeakBlur',
+        copy: '© 2026 WickWink · LeakBlur',
+        privacy: 'Privacy Policy',
+        terms: 'Terms of Use (Apple EULA)'
+      },
+      zh: {
+        title: '晒前打码 — 使用说明与技术支持 | WickWink',
+        name: '晒前打码',
+        copy: '© 2026 WickWink · 晒前打码',
+        privacy: '隐私政策',
+        terms: '使用条款'
+      }
+    };
+    function applyLang(lang) {
+      if (!meta[lang]) lang = 'en';
+      document.documentElement.lang = lang === 'zh' ? 'zh-CN' : lang;
+      document.title = meta[lang].title;
+      document.querySelectorAll('[data-lang]').forEach(el => el.classList.toggle('show', el.dataset.lang === lang));
+      document.querySelectorAll('[data-set-lang]').forEach(btn => btn.classList.toggle('active', btn.dataset.setLang === lang));
+      document.getElementById('home-link').href = '/?lang=' + encodeURIComponent(lang);
+      document.getElementById('brand-name').textContent = meta[lang].name;
+      document.getElementById('footer-copy').textContent = meta[lang].copy;
+      document.getElementById('privacy-link').textContent = meta[lang].privacy;
+      document.getElementById('privacy-link').href = './privacy/?lang=' + encodeURIComponent(lang);
+      document.getElementById('terms-link').textContent = meta[lang].terms;
+    }
+    const qp = new URLSearchParams(location.search).get('lang');
+    const nav = (navigator.language || 'en').toLowerCase();
+    const fallback = nav.startsWith('ja') ? 'ja' : nav.startsWith('zh') ? 'zh' : 'en';
+    applyLang(meta[qp] ? qp : fallback);
+    document.querySelectorAll('[data-set-lang]').forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.setLang)));
+  </script>
+</body>
+</html>

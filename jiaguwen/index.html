@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>每日甲骨文 — 使用说明与支持 | WickWink</title>
+  <meta name="description" content="三千年前的字，今天依然认得你。iPhone / iPad 应用《每日甲骨文》（收录 772 字）官方支持页面。">
+  <meta property="og:title" content="每日甲骨文 — 三千年前的字，今天依然认得你。">
+  <meta property="og:description" content="殷商甲骨文字（772 字）桌面猜字小组件与观象双层栻盘。零广告、100% 端侧离线。">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='4' width='56' height='56' rx='10' fill='%23F4EFE4' stroke='%2391362B' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='30' font-weight='700' fill='%2391362B' font-family='serif'%3E甲%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --bg: #F4EFE4; --card: #FDFBF7; --ink: #1C1A17;
+      --sub: #6E675E; --ver: #91362B; --line: #DCD4C6;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #15130F; --card: #1F1C17; --ink: #F2ECE0;
+        --sub: #A79E90; --ver: #C36E61; --line: #322D25;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Mincho ProN", "Songti SC", "Noto Serif JP", serif;
+      line-height: 1.75; -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 36px 22px 64px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center; gap: 12px;
+      padding-bottom: 24px; border-bottom: 1px solid var(--line);
+    }
+    .brand { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; }
+    .home-crumb { font-family: -apple-system, BlinkMacSystemFont, sans-serif; font-size: 13px; color: var(--sub); text-decoration: none; }
+    .home-crumb:hover { color: var(--ink); }
+    .seal {
+      width: 34px; height: 34px; border: 1.5px solid var(--ver); border-radius: 5px;
+      color: var(--ver); font-size: 12px; font-weight: 700;
+      display: grid; grid-template-columns: 1fr 1fr; place-items: center; line-height: 1; padding: 2px;
+    }
+    .title { font-size: 20px; font-weight: 700; letter-spacing: 0.08em; }
+    .lang-switch { display: flex; gap: 6px; font-family: -apple-system, BlinkMacSystemFont, sans-serif; }
+    .lang-btn {
+      border: 1px solid var(--line); background: transparent; color: var(--sub);
+      border-radius: 999px; padding: 5px 11px; font-size: 12px; cursor: pointer;
+    }
+    .lang-btn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
+    .hero { padding: 32px 0 24px; }
+    h1 { margin: 0 0 10px; font-size: 28px; letter-spacing: 0.05em; }
+    .lead { margin: 0; color: var(--sub); font-size: 15px; font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", sans-serif; }
+    .card {
+      background: var(--card); border: 1px solid var(--line); border-radius: 16px;
+      padding: 22px 24px; margin-top: 18px;
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "PingFang SC", sans-serif;
+    }
+    .card h2 {
+      margin: 0 0 12px; font-size: 16px; color: var(--ver);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Mincho ProN", serif; letter-spacing: 0.06em;
+    }
+    .faq-item { margin-bottom: 14px; }
+    .faq-item:last-child { margin-bottom: 0; }
+    .faq-q { font-weight: 600; font-size: 14.5px; margin-bottom: 4px; }
+    .faq-a { color: var(--sub); font-size: 14px; margin: 0; }
+    a { color: var(--ver); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .btn {
+      display: inline-block; margin-top: 10px; background: var(--ver); color: #fff;
+      padding: 10px 20px; border-radius: 999px; font-size: 14px; font-weight: 600;
+    }
+    .btn:hover { text-decoration: none; opacity: 0.92; }
+    footer {
+      margin-top: 40px; padding-top: 20px; border-top: 1px solid var(--line);
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px;
+      font-size: 13px; color: var(--sub); font-family: -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+    [data-lang] { display: none; }
+    [data-lang].show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <a class="home-crumb" id="home-crumb" href="/">‹ WickWink</a>
+        <div class="seal" id="seal-box"><span>甲</span><span>骨</span><span>日</span><span id="seal-br">课</span></div>
+        <div class="title" id="brand-name">每日甲骨文</div>
+      </div>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" data-set-lang="ja">日本語</button>
+        <button class="lang-btn" data-set-lang="en">English</button>
+        <button class="lang-btn" data-set-lang="zh-Hant">繁體</button>
+        <button class="lang-btn" data-set-lang="zh-Hans">简体</button>
+      </div>
+    </header>
+
+    <!-- JA -->
+    <main data-lang="ja">
+      <section class="hero">
+        <h1>三千年前の文字を、一日一字。</h1>
+        <p class="lead">『毎日甲骨文字』（全772字収録）公式サポートページです。ホーム画面ウィジェット、観象双輪盤、愛蔵版（Pro）に関するご質問はこちらからご確認ください。</p>
+      </section>
+
+      <section class="card">
+        <h2>よくあるご質問</h2>
+        <div class="faq-item">
+          <div class="faq-q">Q. ホーム画面にウィジェットを追加するには？</div>
+          <p class="faq-a">ホーム画面の空白を長押しし、左上の「＋」から「毎日甲骨文字」を検索して、小・中・大・ロック画面（iPad では超大ウィジェットにも対応）を追加してください。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 機種変更後に愛蔵版（Pro）を復元するには？</div>
+          <p class="faq-a">アプリ内の「設定」最下部、または愛蔵版アップグレード画面の「購入を復元」をタップすると、同じ Apple ID に紐づく購入履歴が無料で復元されます。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 年間パスの無料体験や解約はどこで行えますか？</div>
+          <p class="faq-a">iPhone の「設定 → Apple Account → サブスクリプション」からいつでも解約できます。無料体験終了の 24 時間前までに解約すれば料金は一切かかりません。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 観象盤の効果音が鳴りません。</div>
+          <p class="faq-a">効果音は iPhone の消音モード（サイレントスイッチ）に連動しています。消音モードを解除し、アプリ内「設定 → 観象の効果音」がオンであることをご確認ください。</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>お問い合わせ</h2>
+        <p class="faq-a">不具合のご報告、字源解説へのご指摘、機能のご要望は下記メールまでお寄せください。</p>
+        <a class="btn" href="mailto:support@wickwink.com?subject=%E6%AF%8E%E6%97%A5%E7%94%B2%E9%AA%A8%E6%96%87%E5%AD%97%20%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B">support@wickwink.com へ連絡</a>
+      </section>
+    </main>
+
+    <!-- EN -->
+    <main data-lang="en">
+      <section class="hero">
+        <h1>One 3,000-year-old glyph, every single day.</h1>
+        <p class="lead">Official support &amp; FAQ for Oracle Bone Daily (772 authentic Shang Dynasty oracle-bone inscriptions). Find help with Home Screen widgets, the Observatory Wheel, and Pro purchases.</p>
+      </section>
+
+      <section class="card">
+        <h2>Frequently Asked Questions</h2>
+        <div class="faq-item">
+          <div class="faq-q">Q. How do I add the interactive quiz widget to my Home Screen?</div>
+          <p class="faq-a">Long-press an empty area on your iPhone or iPad Home Screen, tap "+" in the top-left corner, and choose Small, Medium, Large, or Lock Screen widgets (plus Extra-Large accordion widgets on iPad).</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. How do I restore my Pro unlock on a new device?</div>
+          <p class="faq-a">Open Settings inside the app and tap "Restore Purchases" while signed in with the same Apple Account. Your lifetime or annual entitlement will sync automatically at no charge.</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. How do I manage or cancel an annual pass or 7-day free trial?</div>
+          <p class="faq-a">Go to iOS Settings → Apple Account → Subscriptions anytime. Canceling at least 24 hours before the trial ends incurs zero charges.</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Contact Support</h2>
+        <p class="faq-a">Questions, paleographic feedback, or feature requests? Email us anytime:</p>
+        <a class="btn" href="mailto:support@wickwink.com?subject=Oracle%20Bone%20Daily%20Support">Email support@wickwink.com</a>
+      </section>
+    </main>
+
+    <!-- ZH-HANT -->
+    <main data-lang="zh-Hant">
+      <section class="hero">
+        <h1>三千年前的字，今天依然認得你。</h1>
+        <p class="lead">《每日甲骨文》（全 772 字收錄）官方支援頁面。關於桌面小工具、觀象雙層栻盤與甲骨典藏閣 Pro 的常見問題均可在此查閱。</p>
+      </section>
+
+      <section class="card">
+        <h2>常見問題</h2>
+        <div class="faq-item">
+          <div class="faq-q">Q. 如何將甲骨文小工具放到 iPhone / iPad 主畫面？</div>
+          <p class="faq-a">長按桌面空白處，點選左上角「＋」，搜尋「每日甲骨文」，即可選擇小、中、大號、鎖定畫面小工具（iPad 另支援超大經折裝小工具）。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 換機後如何恢復典藏版 Pro 權益？</div>
+          <p class="faq-a">前往 App 內「設定」頁底部的「恢復購買」，或於升級頁面點選「恢復購買」，系統會透過您的 Apple ID 自動免費恢復。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 如何管理或取消年度訂閱與 7 天免費試用？</div>
+          <p class="faq-a">前往 iPhone「設定 → Apple 帳號 → 訂閱項目」即可隨時取消；於免費試用結束前 24 小時取消不會產生任何扣款。</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>聯絡我們</h2>
+        <p class="faq-a">若您有任何使用問題、字源勘誤或建議，歡迎隨時來信：</p>
+        <a class="btn" href="mailto:support@wickwink.com?subject=%E6%AF%8F%E6%97%A5%E7%94%B2%E9%AA%A8%E6%96%87%E5%9B%9E%E9%A5%8B">寄信至 support@wickwink.com</a>
+      </section>
+    </main>
+
+    <!-- ZH-HANS -->
+    <main data-lang="zh-Hans">
+      <section class="hero">
+        <h1>三千年前的字，今天依然认得你。</h1>
+        <p class="lead">《每日甲骨文》（收录 772 字）官方支持页面。关于桌面小组件、观象双层栻盘与甲骨典藏阁 Pro 的常见问题均可在此查阅。</p>
+      </section>
+
+      <section class="card">
+        <h2>常见问题</h2>
+        <div class="faq-item">
+          <div class="faq-q">Q. 如何添加桌面猜字小组件？</div>
+          <p class="faq-a">长按 iPhone / iPad 桌面空白处，点击左上角「＋」，搜索「每日甲骨文」，选择小、中、大号主屏组件或锁屏组件（iPad 另支持超大经折装组件）即可添加。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 换机后如何恢复典藏版 Pro 权益？</div>
+          <p class="faq-a">前往 App 内「设置」页底部或付费墙点击「恢复购买」，将通过您的 Apple ID 免费自动恢复全部已购权益。</p>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q">Q. 如何管理或取消年度日课与 7 天免费试用？</div>
+          <p class="faq-a">前往系统「设置 → Apple 账户 → 订阅」随时一键取消；试用期结束前 24 小时取消不会扣费。</p>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>联系我们</h2>
+        <p class="faq-a">如遇问题、字源勘误或功能建议，欢迎致信：</p>
+        <a class="btn" href="mailto:support@wickwink.com?subject=%E6%AF%8F%E6%97%A5%E7%94%B2%E9%AA%A8%E6%96%87%E5%8F%8D%E9%A6%88">发送邮件至 support@wickwink.com</a>
+      </section>
+    </main>
+
+    <footer>
+      <div id="footer-copy">© 2026 WickWink · 每日甲骨文</div>
+      <div style="display:flex;gap:16px;">
+        <a href="./privacy/" id="privacy-link">隐私政策</a>
+        <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener" id="terms-link">使用条款 (Apple EULA)</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    const meta = {
+      ja: {
+        title: '毎日甲骨文字 — サポート・よくあるご質問 | WickWink',
+        name: '毎日甲骨文字',
+        copy: '© 2026 WickWink · 毎日甲骨文字',
+        br: '課',
+        privacy: 'プライバシーポリシー',
+        terms: '利用規約'
+      },
+      en: {
+        title: 'Oracle Bone Daily — Support & FAQ | WickWink',
+        name: 'Oracle Bone Daily',
+        copy: '© 2026 WickWink · Oracle Bone Daily',
+        br: '',
+        privacy: 'Privacy Policy',
+        terms: 'Terms of Use (Apple EULA)'
+      },
+      'zh-Hant': {
+        title: '每日甲骨文 — 支援與常見問題 | WickWink',
+        name: '每日甲骨文',
+        copy: '© 2026 WickWink · 每日甲骨文',
+        br: '課',
+        privacy: '隱私權政策',
+        terms: '使用條款'
+      },
+      'zh-Hans': {
+        title: '每日甲骨文 — 使用说明与支持 | WickWink',
+        name: '每日甲骨文',
+        copy: '© 2026 WickWink · 每日甲骨文',
+        br: '课',
+        privacy: '隐私政策',
+        terms: '使用条款'
+      }
+    };
+    function applyLang(lang) {
+      if (!meta[lang]) lang = 'ja';
+      document.documentElement.lang = lang;
+      document.title = meta[lang].title;
+      document.querySelectorAll('[data-lang]').forEach(el => el.classList.toggle('show', el.dataset.lang === lang));
+      document.querySelectorAll('[data-set-lang]').forEach(btn => btn.classList.toggle('active', btn.dataset.setLang === lang));
+      document.getElementById('home-crumb').href = '/?lang=' + (lang === 'en' ? 'en' : lang.startsWith('zh') ? 'zh' : 'ja');
+      document.getElementById('brand-name').textContent = meta[lang].name;
+      document.getElementById('footer-copy').textContent = meta[lang].copy;
+      document.getElementById('seal-box').style.display = lang === 'en' ? 'none' : 'grid';
+      if (meta[lang].br) document.getElementById('seal-br').textContent = meta[lang].br;
+      document.getElementById('privacy-link').textContent = meta[lang].privacy;
+      document.getElementById('privacy-link').href = './privacy/?lang=' + encodeURIComponent(lang);
+      document.getElementById('terms-link').textContent = meta[lang].terms;
+    }
+    const qp = new URLSearchParams(location.search).get('lang');
+    const nav = (navigator.language || 'ja').toLowerCase();
+    const fallback = nav.startsWith('ja') ? 'ja' : nav.startsWith('en') ? 'en' : (nav.includes('hant') || nav.includes('tw') || nav.includes('hk') || nav.includes('mo')) ? 'zh-Hant' : nav.startsWith('zh') ? 'zh-Hans' : 'ja';
+    applyLang(meta[qp] ? qp : fallback);
+    document.querySelectorAll('[data-set-lang]').forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.setLang)));
+  </script>
+</body>
+</html>
